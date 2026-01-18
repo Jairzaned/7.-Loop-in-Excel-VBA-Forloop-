@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBA For-Next Loop Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .code-block {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+        .vba-keyword { color: #569cd6; }
+        .vba-string { color: #ce9178; }
+        .vba-comment { color: #6a9955; }
+        .excel-grid {
+            display: grid;
+            grid-template-columns: 40px repeat(2, 100px);
+            border: 1px solid #ccc;
+            width: max-content;
+        }
+        .excel-cell {
+            border: 1px solid #e2e8f0;
+            padding: 4px 8px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            background: white;
+        }
+        .excel-header {
+            background-color: #f8fafc;
+            font-weight: bold;
+            justify-content: center;
+        }
+        .highlight-row {
+            background-color: #fef08a !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-relaxed">
+
+    <nav class="bg-green-700 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">VBA Automation Guide</h1>
+            <div class="space-x-4 text-sm">
+                <a href="#concept" class="hover:underline">Concept</a>
+                <a href="#example1" class="hover:underline">Simple Loop</a>
+                <a href="#example2" class="hover:underline">Running Total</a>
+                <a href="#example3" class="hover:underline">Step Keyword</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6 space-y-12">
+        
+        <!-- Introduction -->
+        <header class="text-center py-8">
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Unlocking Automation: Your First For-Next Loop</h2>
+            <p class="text-lg text-gray-600 italic">From Repetitive Tasks to Automated Power</p>
+        </header>
+
+        <!-- Section 1: Concept -->
+        <section id="concept" class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+            <h3 class="text-2xl font-bold mb-4 text-green-800">1. What is a Loop?</h3>
+            <p class="mb-6">A loop is a command structure that goes "round and round again," repeating actions until a condition is met. Think of it as having three core pillars:</p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                    <span class="font-bold block text-green-700 underline">The Variable</span>
+                    The counter keeping track of the current repetition.
+                </div>
+                <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                    <span class="font-bold block text-green-700 underline">The Condition</span>
+                    The rule for when to start and stop (e.g., 1 to 15).
+                </div>
+                <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                    <span class="font-bold block text-green-700 underline">The Increment</span>
+                    The process of moving to the next count.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: First Example -->
+        <section id="example1" class="space-y-6">
+            <h3 class="text-2xl font-bold text-gray-800">2. Generating a Number Sequence</h3>
+            <p>Our first goal: Populate column A with numbers 1 through 15.</p>
+            
+            <div class="code-block">
+                <span class="vba-keyword">Sub</span> ForLoopTutorial()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">Dim</span> m <span class="vba-keyword">As Integer</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">For</span> m = 1 <span class="vba-keyword">To</span> 15<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Range(<span class="vba-string">"A"</span> & m).Value = m<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">Next</span> m<br>
+                <span class="vba-keyword">End Sub</span>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-bold uppercase text-xs text-gray-500 tracking-widest">Interactive Simulation</h4>
+                    <button onclick="runLoop1()" id="btn1" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-bold transition-all transform active:scale-95">
+                        Run Macro
+                    </button>
+                </div>
+                
+                <div class="flex gap-8 flex-wrap">
+                    <!-- Excel Simulation -->
+                    <div>
+                        <div class="excel-grid" id="grid1">
+                            <div class="excel-cell excel-header"></div>
+                            <div class="excel-cell excel-header">A</div>
+                            <div class="excel-cell excel-header">B</div>
+                            <!-- Rows generated by JS -->
+                        </div>
+                    </div>
+                    <!-- Status -->
+                    <div class="flex-1 space-y-4">
+                        <div id="status1" class="p-4 bg-gray-100 rounded-lg font-mono text-sm border-l-4 border-gray-400">
+                            Status: Ready to run...
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <strong>Key Insight:</strong> The <code>&</code> symbol joins the letter "A" with the counter <code>m</code> to target cells A1, A2, A3, etc. dynamically.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Running Total -->
+        <section id="example2" class="space-y-6">
+            <h3 class="text-2xl font-bold text-gray-800">3. Calculating a Running Total</h3>
+            <p>Leveling up: We will list numbers in Column A and their cumulative sum (Running Total) in Column B.</p>
+            
+            <div class="code-block">
+                <span class="vba-keyword">Sub</span> ForLoopTutorialTwo()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">Dim</span> Total <span class="vba-keyword">As Integer</span>, Count <span class="vba-keyword">As Integer</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Total = 0<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">For</span> Count = 1 <span class="vba-keyword">To</span> 15<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Total = Total + Count<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Range(<span class="vba-string">"A"</span> & Count).Value = Count<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Range(<span class="vba-string">"B"</span> & Count).Value = Total<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-keyword">Next</span> Count<br>
+                <span class="vba-keyword">End Sub</span>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-bold uppercase text-xs text-gray-500 tracking-widest">Interactive Simulation</h4>
+                    <button onclick="runLoop2()" id="btn2" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-bold transition-all">
+                        Run Calculation
+                    </button>
+                </div>
+                
+                <div class="flex gap-8 flex-wrap">
+                    <div class="excel-grid" id="grid2">
+                        <div class="excel-cell excel-header"></div>
+                        <div class="excel-cell excel-header">A</div>
+                        <div class="excel-cell excel-header">B</div>
+                    </div>
+                    <div id="status2" class="flex-1 p-4 bg-blue-50 rounded-lg font-mono text-sm border-l-4 border-blue-400">
+                        Logic trace: <br>Iteration will show here...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Step Keyword -->
+        <section id="example3" class="space-y-6">
+            <h3 class="text-2xl font-bold text-gray-800">4. Skipping Numbers (The Step Keyword)</h3>
+            <p>What if you only want even numbers? Use <code>Step 2</code> to increment by two instead of one.</p>
+
+            <div class="code-block">
+                <span class="vba-keyword">For</span> Count = 2 <span class="vba-keyword">To</span> 10 <span class="vba-keyword">Step</span> 2<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Total = Total + Count<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="vba-comment">'... visualization code ...</span><br>
+                <span class="vba-keyword">Next</span> Count
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-bold uppercase text-xs text-gray-500 tracking-widest">Interactive Simulation</h4>
+                    <button onclick="runLoop3()" id="btn3" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-bold transition-all">
+                        Run Step 2 Loop
+                    </button>
+                </div>
+                
+                <div class="flex gap-8 flex-wrap">
+                    <div class="excel-grid" id="grid3">
+                        <div class="excel-cell excel-header"></div>
+                        <div class="excel-cell excel-header">A</div>
+                        <div class="excel-cell excel-header">B</div>
+                    </div>
+                    <div id="status3" class="flex-1 p-4 bg-purple-50 rounded-lg font-mono text-sm border-l-4 border-purple-400">
+                        Step observation: <br>Notice how odd rows are skipped...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Takeaways -->
+        <footer class="bg-gray-800 text-white p-8 rounded-xl">
+            <h3 class="text-2xl font-bold mb-4 text-green-400">Key Takeaways</h3>
+            <ul class="space-y-3 list-disc pl-6 opacity-90">
+                <li><strong>Automate Repetition:</strong> Save hours of manual work.</li>
+                <li><strong>Dynamic Actions:</strong> Use counter variables for cell addressing (Range("A" & m)).</li>
+                <li><strong>Full Control:</strong> Adjust start, end, and increment (Step) to fit your needs.</li>
+            </ul>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize grids
+        function initGrid(id, rows=15) {
+            const grid = document.getElementById(id);
+            grid.innerHTML = '<div class="excel-cell excel-header"></div><div class="excel-cell excel-header">A</div><div class="excel-cell excel-header">B</div>';
+            for (let i = 1; i <= rows; i++) {
+                grid.innerHTML += `<div class="excel-cell excel-header text-xs text-gray-400">${i}</div>`;
+                grid.innerHTML += `<div class="excel-cell" id="${id}-A-${i}"></div>`;
+                grid.innerHTML += `<div class="excel-cell" id="${id}-B-${i}"></div>`;
+            }
+        }
+
+        initGrid('grid1');
+        initGrid('grid2');
+        initGrid('grid3', 10);
+
+        async function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+        async function runLoop1() {
+            const btn = document.getElementById('btn1');
+            btn.disabled = true;
+            initGrid('grid1');
+            const status = document.getElementById('status1');
+            
+            for (let m = 1; m <= 15; m++) {
+                status.innerHTML = `Iteration: ${m}<br>Code: Range("A" & ${m}).Value = ${m}`;
+                const cell = document.getElementById(`grid1-A-${m}`);
+                cell.classList.add('highlight-row');
+                await sleep(200);
+                cell.innerText = m;
+                await sleep(100);
+                cell.classList.remove('highlight-row');
+            }
+            status.innerHTML = "Status: Loop Finished!";
+            btn.disabled = false;
+        }
+
+        async function runLoop2() {
+            const btn = document.getElementById('btn2');
+            btn.disabled = true;
+            initGrid('grid2');
+            const status = document.getElementById('status2');
+            let total = 0;
+            
+            for (let count = 1; count <= 15; count++) {
+                let prevTotal = total;
+                total += count;
+                status.innerHTML = `Iteration ${count}:<br>${prevTotal} + ${count} = ${total}`;
+                
+                const cellA = document.getElementById(`grid2-A-${count}`);
+                const cellB = document.getElementById(`grid2-B-${count}`);
+                cellA.classList.add('highlight-row');
+                cellB.classList.add('highlight-row');
+                
+                await sleep(300);
+                cellA.innerText = count;
+                cellB.innerText = total;
+                await sleep(100);
+                
+                cellA.classList.remove('highlight-row');
+                cellB.classList.remove('highlight-row');
+            }
+            status.innerHTML = "Status: Calculation Complete (Final Total: 120)";
+            btn.disabled = false;
+        }
+
+        async function runLoop3() {
+            const btn = document.getElementById('btn3');
+            btn.disabled = true;
+            initGrid('grid3', 10);
+            const status = document.getElementById('status3');
+            let total = 0;
+            
+            for (let count = 2; count <= 10; count += 2) {
+                total += count;
+                status.innerHTML = `Count is: ${count}<br>Total is now: ${total}`;
+                
+                const cellA = document.getElementById(`grid3-A-${count}`);
+                const cellB = document.getElementById(`grid3-B-${count}`);
+                cellA.classList.add('highlight-row');
+                cellB.classList.add('highlight-row');
+                
+                await sleep(500);
+                cellA.innerText = count;
+                cellB.innerText = total;
+                await sleep(200);
+                
+                cellA.classList.remove('highlight-row');
+                cellB.classList.remove('highlight-row');
+            }
+            status.innerHTML = "Status: Even Number Loop Complete!";
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>
